@@ -41,7 +41,7 @@ const KNOWLEDGE = `
 [T] Wickens, C. D., Helton, W. S., Hollands, J. G., & Banbury, S. (2021). Engineering Psychology and Human Performance (5th ed.). Routledge. ISBN 9781032011738. https://www.routledge.com/Engineering-Psychology-and-Human-Performance/Wickens-Helton-Hollands-/p/book/9781032011738
 [TS] Tanner, W. P., Jr., & Swets, J. A. (1954). A decision-making theory of visual detection. Psychological Review, 61(6), 401–409. https://doi.org/10.1037/h0058700
 [ST] Stanislaw, H., & Todorov, N. (1999). Calculation of signal detection theory measures. Behavior Research Methods, Instruments, & Computers, 31(1), 137–149. https://doi.org/10.3758/BF03207704
-[GH] Guralnick, M. J., & Harvey, K. G. (1970). Response requirements and performance in a visual vigilance task. Psychonomic Science, 20(4), 215 ff.（页码范围请以原刊核验）
+[GH] Guralnick, M. J., & Harvey, K. G. (1970). Response requirements and performance in a visual vigilance task. Psychonomic Science, 20(4), 215–217.
 [W] Wolfe, J. M., Horowitz, T. S., & Kenner, N. M. (2005). Rare items often missed in visual searches. Nature, 435, 439–440. https://doi.org/10.1038/435439a
 [NASA] NASA Task Load Index (NASA-TLX): https://humansystems.arc.nasa.gov/groups/tlx/
 
@@ -263,6 +263,6 @@ c≈−(0.842−0.842)/2=0；
 `;
 
 function buildSystem() {
-  return [AGENT_MD, '# 课程知识卡', KNOWLEDGE, '# 深挖技能', SKILL].join('\\n\\n');
+  return [AGENT_MD, '# 课程知识卡', KNOWLEDGE, '# 深挖技能', SKILL].join('\n\n');
 }
 window.buildSystem = buildSystem;
