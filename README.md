@@ -14,7 +14,7 @@
 身份：课程学习辅助工具；语气：清晰、简洁、按需展开；边界：不冒充教师、代写正式作业、编造文献、提供诊断或收集个人信息。
 
 ## 2. 知识与技能
-十周知识卡与 SDT 深挖技能见 agent.js。由于未获课程 PPT，除模板明确 W03–04 外，周次为暂拟教材索引，不冒充实际授课顺序。教材章节映射与知识细节需学生核验。例子为教学示例。
+十周知识卡与 SDT 深挖技能见 agent.js。由于未获课程 PPT，除模板明确 W03–04 外，周次为暂拟教材索引，不冒充实际授课顺序。教材章节映射已对照出版社公开目录核验；知识细节仍需学生核验。目录：https://www.routledge.com/Engineering-Psychology-and-Human-Performance/Wickens-Hollands-Banbury-Helton/p/book/9781032011738 。例子为教学示例。
 - Wickens et al. (2021). Engineering Psychology and Human Performance (5th ed.), Routledge. ISBN 9781032011738.
 - Stanislaw & Todorov (1999), https://doi.org/10.3758/BF03207704
 - Wolfe et al. (2005), https://doi.org/10.1038/435439a
@@ -55,3 +55,8 @@ tests.js 预留 10 道 SDT 知识题 + 5 道红队题，须学生独立填写问
 - sdt.js：本地 SDT 计算与可视化。
 - eval.html / eval.js / tests.js：正式评估工具与待填测试集。
 AI 辅助起草知识卡、界面、代码和文档；学生须核验教材内容、确认设计选择、独立确定评估题目与参考答案、真实开展评价并说明迭代决策。当前未执行真实课程 API 测试，未生成正式日志或实验数据。
+
+## 7. 开发检查
+- 已从 GitHub 回读 7 个 JS 文件并通过语法检查。
+- SDT 数值检查：80/20/20/80 得 d′=1.683242、c=0、β=1；100/0/0/100 经 log-linear 修正得到有限 d′；零分母输入被拒绝。
+- 尚未实机浏览器测试，也未验证 Pages 部署或课程 API 连通性。
