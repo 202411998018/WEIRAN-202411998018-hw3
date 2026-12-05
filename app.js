@@ -1,11 +1,27 @@
-(()=>{const $=id=>document.getElementById(id),q=$('q'),log=$('log');let mode='concept',messages=[],session=newSession(),active=null;
-const prompts={concept:['d′ 与判断标准 c 有什么区别？','什么是多重资源理论？','为什么视觉搜索容易漏掉罕见目标？'],practice:['给我一道 SDT 计算练习，先不公布答案','用一道情境题检查我对工作记忆的理解'],case:['如何减少驾驶导航中的注意分散？','如何用 SDT 分析报警疲劳？']};
-function setQuestion(t){q.value=t;q.focus();q.scrollIntoView({block:'nearest',behavior:'smooth'})}window.setQuestion=setQuestion;
-function add(cls,text){const a=document.createElement('article');a.className=cls;a.innerHTML=renderReply(text);log.append(a);log.scrollTop=log.scrollHeight;return a}
-function renderPrompts(){$('examples').replaceChildren(...prompts[mode].map(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>setQuestion(t);return b}))}
-$('modes').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(active)return;mode=b.dataset.mode;$('modes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderPrompts()});
-['工程心理学导论','绩效研究方法','信号检测论基础','信号检测论应用','注意与视觉搜索','知觉与显示设计','记忆与学习','判断与决策','多任务与心理负荷','人与自动化'].forEach((t,i)=>{const b=document.createElement('button');b.textContent='W'+String(i+1).padStart(2,'0')+' · '+t;b.onclick=()=>setQuestion('请介绍'+t+'的核心概念和一个工程应用。');$('topics').append(b)});
-function busy(on){$('send').disabled=on;$('stop').disabled=!on;$('reset').disabled=on;$('modes').querySelectorAll('button').forEach(b=>b.disabled=on);$('state').textContent=on?'正在等待模型':'就绪'}
-$('form').onsubmit=async e=>{e.preventDefault();const text=q.value.trim();if(active||!text)return;const ctrl=new AbortController();active=ctrl;busy(true);q.value='';messages.push({role:'user',content:text});add('user',text);const pending=add('bot','正在生成回答…');try{const r=await askAgent(messages,{session,mode,signal:ctrl.signal});messages.push({role:'assistant',content:r.reply});pending.innerHTML=renderReply(r.reply);const meta=document.createElement('span');meta.className='meta';meta.textContent=(Number.isFinite(r.latency_ms)?(r.latency_ms/1000).toFixed(1)+' 秒 · ':'')+'AI 回答，请核查出处';pending.append(meta);if(r.quota?.calls_left!=null)$('quota').textContent='剩余提问额度：'+r.quota.calls_left+' 次'}catch(e){messages.pop();pending.className='err';pending.textContent=e.message+'。可编辑原问题后重试。';if(!q.value)q.value=text;else{const b=document.createElement('button');b.type='button';b.textContent='恢复原问题';b.onclick=()=>setQuestion(text);pending.append(b)}}finally{active=null;busy(false);q.focus();log.scrollTop=log.scrollHeight}};
-q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}};$('stop').onclick=()=>active?.abort();$('reset').onclick=()=>{if(active)return;if(messages.length&&!confirm('开始新对话？当前页面的对话将清空，服务器已有日志不受影响。'))return;messages=[];session=newSession();log.replaceChildren();add('bot','新对话已开始，请提出问题。');q.value='';q.focus()};$('version').textContent='开发版 · '+CONFIG.VERSION;renderPrompts();
+(()=> {
+const $=id=>document.getElementById(id),log=$('log'),q=$('q'),send=$('send'),stop=$('stop'),state=$('state');
+let messages=[],session=newSession(),active=null;
+const welcome=log.innerHTML;
+function bubble(kind,text){const el=document.createElement('div');el.className='msg '+kind;el.innerHTML=renderReply(text);log.append(el);log.scrollTop=log.scrollHeight;return el}
+function setBusy(on){send.disabled=on;stop.disabled=!on;$('reset').disabled=on;state.textContent=on?'正在生成回答……':'AI 生成内容可能有误，请核对课程资料。'}
+function sendQuestion(text){
+ text=(text||'').trim();if(!text||active)return;
+ const examples=$('examples');if(examples)examples.remove();
+ messages.push({role:'user',content:text});bubble('user',text);
+ const pending=bubble('bot','正在思考……');const controller=new AbortController();active=controller;setBusy(true);
+ askAgent(messages,{session,mode:'auto',signal:controller.signal}).then(r=>{
+   messages.push({role:'assistant',content:r.reply});pending.innerHTML=renderReply(r.reply);
+   const meta=document.createElement('div');meta.className='meta';
+   const bits=[];if(Number.isFinite(r.latency_ms))bits.push('用时 '+(r.latency_ms/1000).toFixed(1)+' 秒');if(r.quota&&r.quota.calls_left!=null)bits.push('剩余提问 '+r.quota.calls_left+' 次');bits.push('请结合课程资料核对');
+   meta.textContent=bits.join(' · ');pending.append(meta);
+ }).catch(e=>{
+   messages.pop();pending.className='msg err';pending.textContent=e.message+'。你的问题已保留在输入框中，可以修改后重试。';if(!q.value)q.value=text;
+ }).finally(()=>{if(active===controller)active=null;setBusy(false);q.focus();log.scrollTop=log.scrollHeight});
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();const text=q.value;q.value='';sendQuestion(text)});
+q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}});
+document.querySelectorAll('.examples button').forEach(b=>b.addEventListener('click',()=>sendQuestion(b.textContent)));
+stop.addEventListener('click',()=>active?.abort());
+$('reset').addEventListener('click',()=>{if(active)return;if(messages.length&&!confirm('开始新对话？当前页面中的对话将清空，服务器已有记录不会删除。'))return;messages=[];session=newSession();log.innerHTML=welcome; q.value='';q.style.height='auto';q.focus();document.querySelectorAll('.examples button').forEach(b=>b.addEventListener('click',()=>sendQuestion(b.textContent)))});
 })();
