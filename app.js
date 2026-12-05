@@ -6,7 +6,7 @@ function bubble(kind,text){const el=document.createElement('div');el.className='
 function setBusy(on){send.disabled=on;stop.disabled=!on;$('reset').disabled=on;state.textContent=on?'正在生成回答……':'AI 生成内容可能有误，请核对课程资料。'}
 function sendQuestion(text){
  text=(text||'').trim();if(!text||active)return;
- const examples=$('examples');if(examples)examples.remove();
+ const intro=log.querySelector('.welcome');if(intro)intro.remove();
  messages.push({role:'user',content:text});bubble('user',text);
  const pending=bubble('bot','正在思考……');const controller=new AbortController();active=controller;setBusy(true);
  askAgent(messages,{session,mode:'auto',signal:controller.signal}).then(r=>{
