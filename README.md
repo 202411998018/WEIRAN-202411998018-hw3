@@ -130,10 +130,10 @@ AI 辅助起草了知识卡、技能、提示词、网页和部分文档。学�
 
 ## 7. 本轮开发检查
 
-- agent.js 已通过 JavaScript 语法检查。
-- buildSystem() 可正常拼接人设、知识卡和深挖技能。
+- course-knowledge.js、agent.js、chat.js、config.js、tests.js 均已通过 JavaScript 语法检查。
+- buildSystem() 可正常拼接人设、课程索引、动态检索片段和 SDT 深挖技能；测试 system 长度低于 40,000 字符。
 - 已接入三份 PDF，共覆盖 W1–W9；course-knowledge.js 含 9 个周次知识片段，并按当前问题动态检索。
-- chat.js 将最近 3 条用户问题传入检索器；每轮最多注入 5 个相关片段，检索上下文上限约 9,000 字符。
+- chat.js 将最近 3 条用户问题传入检索器；每轮最多注入 5 个相关片段，检索上下文上限约 9,000 字符。已用 SEEV、SSTS、Cleveland–McGill、FORT、工作记忆、β/c 六类问题做检索冒烟测试，均命中预期周次并返回出处。
 - agent.js 已改为课件优先，并要求回答引用来源文件名和 PDF 页码；W3 β/c 符号冲突已明确记录。
 - main 当前 VERSION=v2；v1-baseline 分支保留未接入课件的 V1 版本。
 - 尚未完成课程 API 实际问答测试、V1/V2 评估、逐题人工评分、可用性测试和浏览器部署验收。
