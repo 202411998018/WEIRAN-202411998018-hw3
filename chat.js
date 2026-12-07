@@ -6,9 +6,9 @@ async function askAgent(messages,{session,version,mode='auto',signal}={}){
  if(signal?.aborted) abort(); else signal?.addEventListener('abort',abort,{once:true});
  const timer=setTimeout(abort,90000);
  try{
-  const res=await fetch(C.LAB+'/api/hw3/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,const contextQuery=messages.filter(m=>m.role==='user').slice(-3).map(m=>m.content||'').join('\n');
+  const contextQuery=messages.filter(m=>m.role==='user').slice(-3).map(m=>m.content||'').join('\n');
   const system=window.buildSystem(mode,contextQuery);
-  body:JSON.stringify({project:C.PROJECT,system,messages:messages.slice(-(C.KEEP_TURNS*2+1)),session:session||'',version:version||C.VERSION,temperature:C.TEMPERATURE,max_tokens:C.MAX_TOKENS})});
+  const res=await fetch(C.LAB+'/api/hw3/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({project:C.PROJECT,system,messages:messages.slice(-(C.KEEP_TURNS*2+1)),session:session||'',version:version||C.VERSION,temperature:C.TEMPERATURE,max_tokens:C.MAX_TOKENS})});
   let r; try{r=await res.json()}catch{throw Error('服务器返回格式错误（HTTP '+res.status+'）')}
   if(!res.ok||!r.ok)throw Error(r.msg||'请求失败（HTTP '+res.status+'）');
   if(typeof r.reply!=='string')throw Error('未收到有效回答');
