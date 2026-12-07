@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),log=$('log'),q=$('q'),send=$('send'),stop=$('stop'),state=$('state');
 let messages=[],session=newSession(),active=null;
 const welcome=log.innerHTML;
-function bubble(kind,text){const el=document.createElement('div');el.className='msg '+kind;el.innerHTML=renderReply(text);log.append(el);log.scrollTop=log.scrollHeight;return el}
+function bubble(kind,text){const el=document.createElement('div');el.className='msg '+kind;el.innerHTML=renderReply(text);log.append(el);log.parentElement.scrollTop=log.parentElement.scrollHeight;return el}
 function setBusy(on){send.disabled=on;stop.disabled=!on;$('reset').disabled=on;state.textContent=on?'正在生成回答……':'AI 生成内容可能有误，请核对课程资料。'}
 function sendQuestion(text){
  text=(text||'').trim();if(!text||active)return;
@@ -16,7 +16,7 @@ function sendQuestion(text){
    meta.textContent=bits.join(' · ');pending.append(meta);
  }).catch(e=>{
    messages.pop();pending.className='msg err';pending.textContent=e.message+'。你的问题已保留在输入框中，可以修改后重试。';if(!q.value)q.value=text;
- }).finally(()=>{if(active===controller)active=null;setBusy(false);q.focus();log.scrollTop=log.scrollHeight});
+ }).finally(()=>{if(active===controller)active=null;setBusy(false);q.focus();log.parentElement.scrollTop=log.parentElement.scrollHeight});
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();const text=q.value;q.value='';sendQuestion(text)});
 q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'});
