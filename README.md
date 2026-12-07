@@ -146,3 +146,15 @@ AI 辅助起草了知识卡、技能、提示词、网页和部分文档。学�
 4. Guralnick & Harvey (1970), 原文：https://depts.washington.edu/chdd/guralnick/pdfs/Guralnick_Response%20requirements_Pshchon.Sci-1970.pdf
 5. Wolfe, Horowitz & Kenner (2005), DOI: https://doi.org/10.1038/435439a
 6. NASA-TLX：https://humansystems.arc.nasa.gov/groups/tlx/
+
+## 界面设计（2026-12）
+
+主学习界面采用左侧导航 + 右侧对话工作区的布局。视觉方向为黑、白、灰的编辑式设计：暖灰背景、黑色主按钮、低对比边框、衬线标题与黑白胶片拼贴图。装饰图只用于欢迎区，不进入实际对话阅读区域，避免影响学习注意力。
+
+- 左侧：品牌、AI 学习助手、评估工作台、课程知识库状态。
+- 主区：课程欢迎标题、黑白摄影拼贴、四个可直接点击的课程示例问题。
+- 底部：固定对话输入框，Enter 发送、Shift+Enter 换行。
+- 对话中：欢迎区自动让位给消息记录，输入区保持在底部；消息滚动定位到最新回答。
+- 响应式：窄屏将侧栏压缩为顶部导航，欢迎区和示例卡片改为单列布局。
+- 装饰图片：`assets/mono-editorial-collage.webp`，由用户提供的黑白摄影/纸张参考图拼贴裁切而成。
+
