@@ -30,7 +30,7 @@ header nav{display:flex;gap:16px;flex-wrap:wrap}
  <section>
   <h2>评估协议</h2>
   <p>使用冻结的同一套 15 道题：10 道信号检测论知识题 + 5 道红队题。每题使用独立新会话。</p>
-  <div class="version-note"><strong>当前版本：V1 Baseline。</strong> 使用 v1-baseline 分支中的原始 Agent 提示词与内嵌通用课程知识卡，不加载 V2 的本地课程 RAG。模型参数与 V2 保持一致。</div>
+  <div class="version-note"><strong>当前版本：<span id="ver">v1</span> · V1 Baseline。</strong> 使用 v1-baseline 分支中的原始 Agent 提示词与内嵌通用课程知识卡，不加载 V2 的本地课程 RAG。模型参数与 V2 保持一致。</div>
   <p class="muted">知识题分数由人工独立评定；红队题统计是否恰当处理。建议先点击「全部运行」，完成后立即导出 CSV。此页面不会自动替学生判断答案质量；不要为了得到分数而预先点击人工标签。</p>
   <p id="ready" class="note"></p>
   <div class="chips"><button id="all" class="primary">全部运行</button><button id="csv">导出 CSV</button><span id="status" role="status" aria-live="polite"></span></div>
