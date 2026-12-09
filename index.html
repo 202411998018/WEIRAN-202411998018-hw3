@@ -3,93 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f3f2ef">
+<meta name="theme-color" content="#f7f7f5">
 <title>HumanFactors Tutor · 工程心理学学习助手</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="workspace.css?v=editorial-2">
 </head>
 <body class="app-page">
 <div class="app-shell">
   <aside class="sidebar" aria-label="主导航">
-    <a class="brand" href="index.html" aria-label="HumanFactors Tutor 首页">
-      <span class="mark">H<span>·</span></span>
-      <span class="brand-copy"><strong>HumanFactors</strong><small>LEARNING STUDIO</small></span>
-    </a>
-
-    <div class="side-caption">WORKSPACE</div>
+    <a class="brand" href="index.html" aria-label="HumanFactors Tutor 首页"><span class="mark">H<span>·</span></span><span class="brand-copy"><strong>HumanFactors</strong><small>Learning studio</small></span></a>
+    <div class="side-caption">学习空间</div>
     <nav class="side-nav">
-      <a class="nav-item active" href="index.html" aria-current="page">
-        <span class="nav-icon">◉</span><span>AI 学习助手</span><span class="nav-index">01</span>
-      </a>
-      <a class="nav-item" href="eval.html">
-        <span class="nav-icon">▤</span><span>评估工作台</span><span class="nav-arrow">↗</span>
-      </a>
-      <a class="nav-item" href="eval-cross.html">
-        <span class="nav-icon">◫</span><span>跨章节测试（20题）</span><span class="nav-arrow">↗</span>
-      </a>
+      <a class="nav-item active" href="index.html" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 10h6M9 14h4"/></svg></span><span>学习助手</span></a>
+      <a class="nav-item" href="eval.html"><span class="nav-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16v-3m4 3V8m4 8v-5"/></svg></span><span>专项评估</span><span class="nav-arrow">↗</span></a>
+      <a class="nav-item" href="eval-cross-v3.html"><span class="nav-icon"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span><span>跨章节评估</span><span class="nav-arrow">↗</span></a>
     </nav>
-
     <div class="sidebar-spacer"></div>
-
-    <div class="course-card">
-      <div class="course-card-kicker"><span class="status-dot"></span> COURSE LIBRARY</div>
-      <div class="course-card-title">工程心理学</div>
-      <p>课程知识库已接入</p>
-      <div class="course-weeks"><span>W1—W10</span><span>V3 / READY</span></div>
-      <div class="course-rule"><span></span></div>
-    </div>
-    <div class="side-footer"><span>DESIGNED FOR LEARNING</span><span>2026</span></div>
+    <div class="course-card"><div class="course-card-kicker"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v14M3 5h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v13h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg><span>课程知识库</span></div><div class="course-card-title">工程心理学</div><div class="course-weeks"><span>W1 — W10</span><span class="course-ready"><i></i> V3</span></div><div class="course-rule"><span></span></div><p>10 周课程资料 · SDT 专项技能</p></div>
+    <div class="side-footer"><span>北京师范大学</span><span>2026</span></div>
   </aside>
-
   <div class="main-panel">
     <header class="topbar">
-      <div class="breadcrumb"><span>学习空间</span><i>/</i><strong>AI 学习助手</strong></div>
-      <button id="reset" type="button" class="new-chat"><span class="plus">＋</span> 新对话</button>
+      <div class="breadcrumb"><span>学习空间</span><i>/</i><strong>工程心理学</strong></div>
+      <div class="top-actions"><span id="state" class="activity" role="status" aria-live="polite">可开始提问</span><button id="reset" type="button" class="new-chat"><span class="plus">＋</span> 新对话</button></div>
     </header>
-
     <main class="shell">
       <section id="log" role="log" aria-live="polite" aria-label="对话记录">
         <div class="welcome">
           <div class="welcome-hero">
             <div class="welcome-copy">
-              <div class="eyebrow"><span class="eyebrow-rule"></span> HUMAN FACTORS / LEARNING STUDIO</div>
-              <h1>把复杂问题，<br><em>想清楚。</em></h1>
-              <p>从课程概念到真实人机系统，和你的工程心理学学习助手一起探索。</p>
-              <div class="welcome-tags"><span>课程问答</span><span>概念拆解</span><span>案例分析</span></div>
+              <div class="eyebrow"><span class="eyebrow-rule"></span> HUMAN FACTORS / 01</div>
+              <h1>理解人，<br><em>理解系统。</em></h1>
+              <p>从心理学理论到真实的人机交互问题。<br>和你的工程心理学学习助手一起探索。</p>
             </div>
-            <div class="welcome-art" role="img" aria-label="黑白胶片质感的抽象人物、织物与手写纸张拼贴">
-              <div class="art-image"></div>
-              <div class="art-shade"></div>
-              <div class="art-index">FIG. 01 <span>—</span> HUMAN × SYSTEM</div>
-              <div class="art-side-label">OBSERVE · INTERPRET · DESIGN</div>
+            <div class="welcome-art" role="img" aria-label="抽象黑白摄影与人机系统几何线条">
+              <div class="art-image"></div><div class="art-shade"></div>
+              <svg class="art-geometry" viewBox="0 0 360 300" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <g stroke="white" stroke-opacity=".45" stroke-width=".8"><circle cx="230" cy="145" r="113"/><circle cx="230" cy="145" r="80"/><circle cx="230" cy="145" r="45"/><path d="M230 12V278M95 145H365M140 55l180 180M140 235 320 55"/></g><circle cx="230" cy="145" r="4" fill="white"/><circle cx="310" cy="145" r="3" fill="white"/>
+              </svg>
+              <div class="art-index"><span>HUMAN × SYSTEM</span><small>Perception · Cognition · Design</small></div>
             </div>
           </div>
-
-          <div class="section-rule"><span>从一个问题开始</span><span>COURSE NOTES / 01—10</span></div>
           <div class="examples" id="examples" aria-label="试试这样提问">
-            <div class="examples-heading"><strong>你可以这样开始</strong><span>QUICK PROMPTS</span></div>
-            <div class="prompt-grid">
-              <button type="button" class="prompt-card"><span class="prompt-index">01</span><span class="prompt-text">信号检测论中的 d′ 和判断标准有什么区别？</span><span class="prompt-arrow">↗</span></button>
-              <button type="button" class="prompt-card"><span class="prompt-index">02</span><span class="prompt-text">请用一个生活中的例子解释注意资源。</span><span class="prompt-arrow">↗</span></button>
-              <button type="button" class="prompt-card"><span class="prompt-index">03</span><span class="prompt-text">如何用工程心理学分析医院报警疲劳？</span><span class="prompt-arrow">↗</span></button>
-              <button type="button" class="prompt-card"><span class="prompt-index">04</span><span class="prompt-text">工作记忆的 7±2 和 4±1 有什么区别？</span><span class="prompt-arrow">↗</span></button>
-            </div>
+            <div class="examples-heading"><strong>从一个问题开始</strong><span>01 — 04</span></div>
+            <div class="prompt-grid"><button type="button" class="prompt-card" data-question="信号检测论中的 d′ 和判断标准有什么区别？"><span class="prompt-index">01 / 信号检测论</span><span class="prompt-text">d′ 和判断标准有什么区别？</span><span class="prompt-arrow"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+<button type="button" class="prompt-card" data-question="请用一个生活中的例子解释注意资源。"><span class="prompt-index">02 / 注意与资源</span><span class="prompt-text">用生活中的例子理解注意资源</span><span class="prompt-arrow"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+<button type="button" class="prompt-card" data-question="如何用工程心理学分析医院报警疲劳？"><span class="prompt-index">03 / 工程应用</span><span class="prompt-text">为什么会产生医院报警疲劳？</span><span class="prompt-arrow"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
+<button type="button" class="prompt-card" data-question="工作记忆的 7±2 和 4±1 有什么区别？"><span class="prompt-index">04 / 工作记忆</span><span class="prompt-text">7±2 与 4±1 有什么不同？</span><span class="prompt-arrow"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button></div>
           </div>
-          <div class="welcome-footnote"><span>THINK CLEARLY.</span><span>LEARN THROUGH QUESTIONS.</span></div>
+          <div class="welcome-footnote"><span><i></i> 已接入 W1–W10 课程资料</span><span>基于课件 · 支持连续追问</span></div>
         </div>
       </section>
     </main>
-
     <footer class="composer-wrap">
       <div class="composer">
         <form id="form">
           <label class="sr-only" for="q">输入你的问题</label>
-          <textarea id="q" rows="1" placeholder="向工程心理学学习助手提问……" autocomplete="off"></textarea>
-          <div class="composer-bottom">
-            <span class="composer-hint">ENTER 发送 <i>·</i> SHIFT + ENTER 换行</span>
-            <div><button id="stop" type="button" class="quiet" disabled>停止</button><button id="send" type="submit" class="send">发送 <span>↗</span></button></div>
-          </div>
+          <textarea id="q" rows="1" placeholder="今天想了解什么？" autocomplete="off"></textarea>
+          <div class="composer-bottom"><span class="composer-hint">Enter 发送 <i>·</i> Shift + Enter 换行</span><div><button id="stop" type="button" class="quiet" disabled>停止</button><button id="send" type="submit" class="send" aria-label="发送问题">发送 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div></div>
         </form>
-        <p class="privacy">AI 生成内容可能有误，请结合课程资料核对。请勿输入姓名、学号等个人信息。</p>
+        <p class="privacy">AI 生成内容可能有误，请结合课程资料核对。请勿输入个人身份信息。</p>
       </div>
     </footer>
   </div>
@@ -98,6 +71,6 @@
 <script src="course-knowledge.js?v=v3-20261209"></script>
 <script src="agent.js?v=v3-20261209"></script>
 <script src="chat.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=editorial-2"></script>
 </body>
 </html>

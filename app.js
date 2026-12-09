@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),log=$('log'),q=$('q'),send=$('send'),sto
 let messages=[],session=newSession(),active=null;
 const welcome=log.innerHTML;
 function bubble(kind,text){const el=document.createElement('div');el.className='msg '+kind;el.innerHTML=renderReply(text);log.append(el);log.parentElement.scrollTop=log.parentElement.scrollHeight;return el}
-function setBusy(on){send.disabled=on;stop.disabled=!on;$('reset').disabled=on;if(state)state.textContent=on?'正在生成回答……':'AI 生成内容可能有误，请核对课程资料。'}
+function setBusy(on){send.disabled=on;stop.disabled=!on;$('reset').disabled=on;if(state)state.textContent=on?'正在生成回答…':'可开始提问'}
 function sendQuestion(text){
  text=(text||'').trim();if(!text||active)return;
  const intro=log.querySelector('.welcome');if(intro)intro.remove();
@@ -18,10 +18,10 @@ function sendQuestion(text){
    messages.pop();pending.className='msg err';pending.textContent=e.message+'。你的问题已保留在输入框中，可以修改后重试。';if(!q.value)q.value=text;
  }).finally(()=>{if(active===controller)active=null;setBusy(false);q.focus();log.parentElement.scrollTop=log.parentElement.scrollHeight});
 }
-$('form').addEventListener('submit',e=>{e.preventDefault();const text=q.value;q.value='';sendQuestion(text)});
+$('form').addEventListener('submit',e=>{e.preventDefault();if(active||!q.value.trim())return;const text=q.value;q.value='';q.style.height='auto';sendQuestion(text)});
 q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}});
-document.querySelectorAll('.examples button').forEach(b=>b.addEventListener('click',()=>sendQuestion(b.textContent)));
+document.querySelectorAll('.examples button').forEach(b=>b.addEventListener('click',()=>sendQuestion(b.dataset.question||b.textContent)));
 stop.addEventListener('click',()=>active?.abort());
-$('reset').addEventListener('click',()=>{if(active)return;if(messages.length&&!confirm('开始新对话？当前页面中的对话将清空，服务器已有记录不会删除。'))return;messages=[];session=newSession();log.innerHTML=welcome; q.value='';q.style.height='auto';q.focus();document.querySelectorAll('.examples button').forEach(b=>b.addEventListener('click',()=>sendQuestion(b.textContent)))});
+$('reset').addEventListener('click',()=>{if(active)return;if(messages.length&&!confirm('开始新对话？当前页面中的对话将清空，服务器已有记录不会删除。'))return;messages=[];session=newSession();log.innerHTML=welcome; q.value='';q.style.height='auto';q.focus();document.querySelectorAll('.examples button').forEach(b=>b.addEventListener('click',()=>sendQuestion(b.dataset.question||b.textContent)))});
 })();
