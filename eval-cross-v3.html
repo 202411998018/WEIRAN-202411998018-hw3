@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HumanFactors Tutor · 跨章节测试 V3</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.evalwrap{max-width:1440px;margin:24px auto;padding:0 18px 48px}
+.evalwrap section{margin-bottom:24px}
+.evalwrap .intro{padding:18px 20px;border:1px solid var(--line);background:rgba(255,255,255,.45);border-radius:5px}
+.evalwrap .intro p{margin:7px 0;color:var(--muted)}
+.evalwrap .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
+.evalwrap table{border-collapse:collapse;width:100%;min-width:1120px;font-size:13px}
+.evalwrap td,.evalwrap th{border-bottom:1px solid var(--line);padding:12px;vertical-align:top;text-align:left}
+.evalwrap th{background:#eeede9;color:#55534d;font-weight:650;white-space:nowrap}
+.evalwrap td:nth-child(1){width:100px;min-width:100px}
+.evalwrap td:nth-child(2){width:250px;min-width:230px;line-height:1.75}
+.evalwrap td:nth-child(3){width:290px;min-width:270px;line-height:1.6}
+.evalwrap td:nth-child(4){min-width:360px;max-width:560px;line-height:1.75;overflow-wrap:anywhere}
+.evalwrap td:nth-child(5){width:130px;min-width:120px;color:var(--muted)}
+.evalwrap .rubric{padding-left:18px;margin:0 0 10px}
+.evalwrap .rubric li{padding:2px 0}
+.evalwrap .rubric li b{float:right;color:#77756f;font-weight:600}
+.evalwrap .expect{padding-top:9px;border-top:1px solid var(--line);color:#77756f;font-size:12px}
+.evalwrap .topic,.evalwrap .status-cell small{display:block;color:#99978f;font-size:11px;margin:5px 0}
+.evalwrap .run-one{display:block;margin-top:8px;padding:5px 9px;border:1px solid #c9c7c0;background:#f7f6f3;border-radius:3px;font-size:11px}
+.evalwrap .run-one:hover{background:#e9e8e3}
+.evalwrap .answer-cell{white-space:normal}
+.evalwrap .error-text{color:#9b3737}
+.evalwrap .metrics{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;margin-top:15px}
+.evalwrap .metrics>div{padding:12px 14px;border:1px solid var(--line);background:rgba(255,255,255,.4);color:var(--muted);font-size:11px}
+.evalwrap .metrics strong{display:block;margin-top:4px;color:var(--ink);font-size:20px}
+.evalwrap .chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.evalwrap .chips button{padding:9px 14px;border:1px solid var(--ink);border-radius:3px;background:transparent}
+.evalwrap .chips button.primary{background:var(--black);color:white}
+.evalwrap .chips button:disabled{opacity:.4}
+.evalwrap #status,.evalwrap #progress{color:var(--muted);font-size:12px}
+.evalwrap .suite-section h2{font-size:18px;font-weight:600;margin:22px 0 10px}
+.evalwrap .note{padding:10px 12px;background:#eeede9;border-left:2px solid #77756f;color:#65635d}
+header nav{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:700px){.evalwrap .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.evalwrap{padding:0 10px 32px}}
+</style>
+</head>
+<body>
+<header>
+ <div><span class="eyebrow">CROSS-CHAPTER EVALUATION / V3 OPTIMIZED</span><h1>跨章节测试 · V3</h1></div>
+ <nav><a href="eval-cross.html">返回 V2 对照</a><a href="eval-cross-v1.html">切换到 V1 Baseline</a><a href="eval.html">原 15 题评估</a><a href="index.html">返回学习工作台</a></nav>
+</header>
+<div class="evalwrap">
+ <section class="intro">
+  <h2>评估协议</h2>
+  <p>20 道课程知识题，覆盖 W1–W4（6 题）、W5–W8（10 题）和 W9（4 题）。每题 2 分，总分 40 分。</p>
+  <p>V3 优化复测：使用 W1–W9 优化知识库与回复规则，不引入 W10。优先复测 C07、C11、C13、C14、C15、C18，也可完整运行 20 题。CSV 标记 v3，课程 API 沿用 v2 日志标签，session 以 cross-v3 开头。</p>
+  <p><strong>当前版本：<span id="ver"></span> · V3 Optimized（W1–W9）</strong></p>
+  <p id="ready" class="note"></p>
+  <div class="chips"><button id="targeted" class="primary">重点复测（6 题）</button><button id="all">全部运行（20 题）</button><button id="csv">导出 CSV</button><span id="progress"></span><span id="status" role="status" aria-live="polite"></span></div>
+  <div id="sum" class="metrics"></div>
+ </section>
+ <div id="sections"></div>
+</div>
+<script src="config.js"></script>
+<script src="course-knowledge-v3-w09.js"></script>
+<script src="agent-v3-w09.js"></script>
+<script src="cross-tests.js"></script>
+<script src="chat.js"></script>
+<script src="cross-eval-v3.js"></script>
+</body>
+</html>
