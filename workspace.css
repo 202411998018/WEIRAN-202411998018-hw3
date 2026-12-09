@@ -87,3 +87,17 @@
 @media(max-width:720px){.app-page .sidebar{height:64px;min-height:64px;width:100%;flex:0 0 64px;padding:8px 12px}.app-page .brand{padding:0;gap:7px}.app-page .mark{width:34px;height:34px;font-size:21px;border-radius:9px}.app-page .brand-copy strong{font-size:12px}.app-page .nav-item{height:38px;padding:0 9px;gap:6px;font-size:11px}.app-page .nav-icon svg{width:16px;height:16px}.app-page .main-panel{height:calc(100dvh - 64px)}.app-page .topbar{height:52px;flex-basis:52px;padding:0 16px}.app-page .breadcrumb{font-size:11px;gap:7px}.app-page .activity{display:none}.app-page .new-chat{padding:7px 11px}.app-page #log{width:calc(100% - 34px);padding:20px 0 22px;gap:16px}.app-page .welcome-hero{gap:20px;padding-bottom:24px}.app-page .welcome-art{height:185px}.app-page .welcome h1{font-size:38px}.app-page .welcome-copy>p{font-size:13px}.app-page .composer-wrap{padding:9px 12px 8px}.app-page .msg.bot{padding:14px 15px}.app-page .msg{font-size:14px}}
 @media(max-width:520px){.app-page .brand-copy{display:none}.app-page .side-nav{gap:4px}.app-page .nav-item{padding:0 7px;font-size:11px}.app-page .nav-arrow{display:none}.app-page .welcome{margin:0;padding:3px 0 15px}.app-page .welcome-hero{grid-template-columns:1fr;gap:12px;padding-bottom:20px}.app-page .welcome-copy{padding:10px 0 2px}.app-page .welcome h1{font-size:42px;margin:13px 0 9px}.app-page .welcome-art{height:140px;border-radius:12px}.app-page .art-index{bottom:12px;left:13px}.app-page .examples{padding-top:15px}.app-page .prompt-grid{grid-template-columns:1fr;gap:7px}.app-page .prompt-card{min-height:65px;padding:9px 40px 9px 12px;border-radius:10px}.app-page .prompt-text{font-size:13px}.app-page .welcome-footnote{font-size:10px;flex-wrap:wrap}.app-page .privacy{font-size:10px}.app-page .composer-bottom{justify-content:flex-end}.app-page .composer textarea{font-size:16px}.app-page .msg.user{max-width:90%}}
 @media(prefers-reduced-motion:reduce){.app-page *, .app-page *:before,.app-page *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Remove decorative microcopy; retain only task-relevant text. */
+.app-page .side-nav{margin-top:40px}
+.app-page .course-card{margin-bottom:0}
+.app-page .course-card-title{margin:10px 0 5px}
+.app-page .course-weeks{font-size:12px}
+.app-page .welcome h1{margin-top:0}
+.app-page .prompt-card{min-height:80px}
+.app-page .prompt-text{margin-top:0;font-size:14px;line-height:1.65;font-weight:550}
+.app-page .activity:empty{display:none}
+.app-page .composer-bottom{justify-content:flex-end}
+.app-page .privacy{font-size:11px}
+@media(max-width:720px){.app-page .side-nav{margin-top:0}}
+@media(max-width:520px){.app-page .prompt-card{min-height:62px}.app-page .prompt-text{font-size:13px}.app-page .welcome h1{margin-top:0}}

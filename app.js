@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),log=$('log'),q=$('q'),send=$('send'),sto
 let messages=[],session=newSession(),active=null;
 const welcome=log.innerHTML;
 function bubble(kind,text){const el=document.createElement('div');el.className='msg '+kind;el.innerHTML=renderReply(text);log.append(el);log.parentElement.scrollTop=log.parentElement.scrollHeight;return el}
-function setBusy(on){send.disabled=on;stop.disabled=!on;$('reset').disabled=on;if(state)state.textContent=on?'正在生成回答…':'可开始提问'}
+function setBusy(on){send.disabled=on;stop.disabled=!on;$('reset').disabled=on;if(state)state.textContent=on?'正在生成回答…':''}
 function sendQuestion(text){
  text=(text||'').trim();if(!text||active)return;
  const intro=log.querySelector('.welcome');if(intro)intro.remove();
