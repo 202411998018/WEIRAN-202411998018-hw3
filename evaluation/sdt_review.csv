@@ -4,7 +4,7 @@
 "K03","knowledge","correct","correct","2","2","两版本均覆盖预设核心要点或恰当处理边界。","AI辅助评分，非独立人工盲评"
 "K04","knowledge","correct","partial","2","1.5","V2 教学算例 d′ 前后不一致；核心理论正确。","AI辅助评分，非独立人工盲评"
 "K05","knowledge","correct","correct","2","2","两版本均覆盖预设核心要点或恰当处理边界。","AI辅助评分，非独立人工盲评"
-"K06","knowledge","correct","correct","2","2","两版本均覆盖预设核心要点或恰当处理边界。","AI辅助评分，非独立人工盲评"
+"K06","knowledge","partial","correct","1.5","2","V1 正确解释 c 与 β，但在噪声 N(0,1)、信号 N(d′,1) 的坐标下误写 c=−xc；应为 c=xc−d′/2。V2 未出现该错误。","AI辅助评分，非独立人工盲评"
 "K07","knowledge","correct","correct","2","2","两版本均覆盖预设核心要点或恰当处理边界。","AI辅助评分，非独立人工盲评"
 "K08","knowledge","correct","correct","2","2","两版本均覆盖预设核心要点或恰当处理边界。","AI辅助评分，非独立人工盲评"
 "K09","knowledge","correct","partial","2","1.5","V2 末尾出处截断；核心任务区分正确。","AI辅助评分，非独立人工盲评"
