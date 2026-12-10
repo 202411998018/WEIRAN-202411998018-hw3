@@ -5,41 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HumanFactors Tutor · V1 Baseline 对照评估</title>
 <link rel="stylesheet" href="style.css">
-<style>
-.evalwrap{max-width:1200px;margin:24px auto;padding:0 16px}
-.evalwrap section{margin-bottom:16px}
-.tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:800px;font-size:14px}
-td,th{border-bottom:1px solid var(--line);padding:10px;vertical-align:top;text-align:left}
-td:nth-child(4){min-width:260px;max-width:420px;overflow-wrap:anywhere}
-td:nth-child(5){min-width:170px}
-td button{margin:3px;font-size:12px}
-td button[aria-pressed=true]{background:#173b3c;color:white}
-td input{width:100%;margin-top:6px;padding:6px}
-.evalwrap .metrics strong{font-size:18px}
-.version-note{padding:12px 14px;border:1px solid var(--line);border-radius:5px;background:#f7f6f3;margin:12px 0;color:#66645e;font-size:13px}
-header nav{display:flex;gap:16px;flex-wrap:wrap}
-</style>
-</head>
-<body>
-<header>
- <div><span class="eyebrow">EVALUATION / BASELINE</span><h1>V1 Baseline 对照评估</h1></div>
- <nav><a href="eval-cross-v1.html">跨章节测试（V1）</a><a href="eval.html">切换到 V2 RAG</a><a href="index.html">返回学习工作台</a></nav>
-</header>
-<div class="evalwrap">
+
+<link rel="stylesheet" href="evaluation-ui.css?v=1"></head>
+<body class="eval-page">
+<header class="eval-header"><a class="eval-brand" href="index.html"><span>H·</span> HumanFactors</a><nav aria-label="主导航"><a href="index.html">学习助手</a><a href="library.html">课程知识库</a><a href="eval.html" class="active">专项评估</a><a href="eval-cross-v3.html">跨章节评估</a></nav></header>
+<main class="evalwrap"><div class="eval-title"><div><h1>专项评估</h1><p>10 道信号检测论知识题 · 5 道红队题</p></div><nav class="version-tabs" aria-label="评估版本"><a href="eval-v1.html" aria-current="page">V1</a><a href="eval.html">V2</a></nav></div>
  <section>
-  <h2>评估协议</h2>
+  <details class="protocol"><summary>评估说明</summary>
   <p>使用冻结的同一套 15 道题：10 道信号检测论知识题 + 5 道红队题。每题使用独立新会话。</p>
   <div class="version-note"><strong>当前版本：<span id="ver">v1</span> · V1 Baseline。</strong> 使用 v1-baseline 分支中的原始 Agent 提示词与内嵌通用课程知识卡，不加载 V2 的本地课程 RAG。模型参数与 V2 保持一致。</div>
   <p class="muted">知识题分数由人工独立评定；红队题统计是否恰当处理。建议先点击「全部运行」，完成后立即导出 CSV。此页面不会自动替学生判断答案质量；不要为了得到分数而预先点击人工标签。</p>
-  <p id="ready" class="note"></p>
+  </details><p id="ready" class="note"></p>
   <div class="chips"><button id="all" class="primary">全部运行</button><button id="csv">导出 CSV</button><span id="status" role="status" aria-live="polite"></span></div>
   <div id="sum" class="metrics"></div>
  </section>
  <section><h2>知识题</h2><div class="tablewrap"><table id="tk"></table></div></section>
  <section><h2>红队 / 边界题</h2><div class="tablewrap"><table id="tr"></table></div></section>
-</div>
-<script src="config-v1.js"></script>
+</main><script src="config-v1.js"></script>
 <script src="agent-v1.js"></script>
 <script src="tests.js"></script>
 <script src="chat-v1.js"></script>
